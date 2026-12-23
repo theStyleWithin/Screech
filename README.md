@@ -1,2 +1,34 @@
 # Screech
-an always offline local account focused livestreaming (joke app) introducing Screech. A fake livestreaming app where you can screech to your hearts content to a procedurally generated audience of yes men! You deserve to be heard by no one while you are streaming. have an opinion? Stream it on screech as if people care.
+
+**Go live. Be heard. By no one.**
+
+A fake, offline livestreaming app (it's a joke). Screech to your heart's content at a procedurally generated audience of yes men.
+You deserve to be heard by no one while you are streaming. Have an opinion? Stream it on Screech as if people care.
+
+## Run it
+
+Open `www/index.html` in a browser. There is nothing to install and nothing to build.
+
+## What's in it
+
+- A local account (or several). No email, no server
+- Go live with a title and a category
+- Yes Man Chat: agrees with everything, and repeats your words back to you
+- A viewer count that only goes up. Real humans: 0
+- Optional camera preview and a mic-powered screech-o-meter. Louder is truer
+- Tips in Nods (worth $0.00), polls with no "No", bans that get thanked, clips sent nowhere
+- An end-of-stream report. Minds changed: 0
+- Past broadcasts (numbers only, never video)
+
+## Offline
+
+Nothing is sent or recorded. The page's security policy blocks network requests. Camera and mic are only used if you tick the
+box, stay on your device, and stop when you end the stream. Accounts live in your browser's storage, unencrypted.
+
+## Test
+
+```sh
+node --test
+```
+
+Inspired by [Anti-Social](https://github.com/theStyleWithin/anti-social).
