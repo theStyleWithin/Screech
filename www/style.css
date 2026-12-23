@@ -59,3 +59,17 @@ dialog::backdrop { background: #0009; }
   .live { grid-template-columns: 1fr; }
   .chat { height: 55vh; height: 55dvh; }
 }
+.stack { display: grid; gap: 8px; }
+.acct { display: flex; gap: 8px; align-items: center; margin: 4px 0; }
+.acct .who { flex: 1; display: flex; gap: 10px; align-items: center; text-align: left; min-width: 0; overflow: hidden; }
+.face.small { width: 32px; height: 32px; font-size: 18px; border: 2px solid; flex: none; display: inline-grid; }
+.blur { filter: blur(6px); }
+.acct:hover .blur { filter: none; }
+.btn:disabled { opacity: .45; cursor: default; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+.channel { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; display: grid; gap: 3px; align-content: start; }
+.thumb { position: relative; aspect-ratio: 16 / 9; border-radius: 8px; display: grid; place-items: center; font-size: 40px; }
+.caption { position: absolute; bottom: 12px; left: 12px; right: 12px; margin: 0; text-align: center; background: #000b; border-radius: 6px; padding: 8px; }
+.nod { animation: nod 1.2s ease-in-out infinite; }
+@keyframes nod { 50% { transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) { .nod { animation: none; } }

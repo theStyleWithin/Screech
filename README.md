@@ -11,7 +11,10 @@ Open `www/index.html` in a browser. There is nothing to install and nothing to b
 
 ## What's in it
 
-- A local account (or several). No email, no server
+- Local accounts, as many as you like. No email, no server
+- Switch from the menu under your name, hide an account from the list, or lock one with a PIN
+- Export a copy, or eject: save the account to a file, then remove it. Import brings it back
+- Channels that are "live": generated yes men streaming about how right you are
 - Go live with a title and a category
 - Yes Man Chat: agrees with everything, repeats your words back and replies to you by name, with badges and pile-ons
 - Channel pages: yours (bio, banner, picture, past broadcasts) and one for every yes man you click
@@ -24,7 +27,8 @@ Open `www/index.html` in a browser. There is nothing to install and nothing to b
 ## Offline
 
 Nothing is sent or recorded. The page's security policy blocks network requests. Camera and mic are only used if you tick the
-box, stay on your device, and stop when you end the stream. Accounts live in your browser's storage, unencrypted.
+box, stay on your device, and stop when you end the stream. Accounts live in your browser's storage, unencrypted. A PIN only stops someone
+at the app opening the account. It does not encrypt the data.
 
 ## Test
 
@@ -33,3 +37,7 @@ node --test
 ```
 
 Inspired by [Anti-Social](https://github.com/theStyleWithin/anti-social).
+
+## License
+
+Screech is released under the [REE Open Source License 2.0](LICENSE) (`LicenseRef-REE-2.0`): all of the code and documentation in this repository.

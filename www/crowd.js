@@ -99,6 +99,23 @@ const Crowd = (() => {
     };
   }
 
+  // The yes men who are "live". Every one of them is streaming about how right you are.
+  const SHOWS = [
+    ['Agreeing with {you}, 24 hours', 'Just Nodding'], ['Waiting for {you} to have a take', 'Just Waiting'], ['Reacting to {you} (no footage)', 'Reactions'],
+    ['{you} was right: a deep dive', 'Explaining the Plot'], ['ASMR: quiet, supportive yes', 'ASMR'], ['Practising my nod for {you}', 'Fitness'],
+    ['Ranking every {you} take: all first', 'Tier Lists'], ['Cooking whatever {you} likes', 'Cooking (Quietly)'],
+  ];
+  const LIVE_FROM = 100;       // yes men from this number up are the ones with a stream
+  function liveChannels(seed, user, n = 6) {
+    const r = rng(seed, 'live'), shows = SHOWS.slice();
+    return Array.from({ length: Math.min(n, SHOWS.length) }, (_, k) => {
+      const [title, category] = shows.splice(Math.floor(r() * shows.length), 1)[0];
+      return { ...viewer(seed, LIVE_FROM + k), title: title.replace('{you}', user), category, watching: 1 + Math.floor(r() * 4) };
+    });
+  }
+  const HOST = ['I have no thoughts until {you} does.', 'Chat, what does {you} think? That.', 'Welcome in. We agree here.', 'Great point, whoever {you} is going to make it.', 'I will now nod for ten minutes.', 'Do not tip me. Tip {you}.'];
+  const hostLine = (seed, n, user) => pick(rng(seed, 'host', n), HOST).split('{you}').join(user);
+
   // The number on screen. It only ever goes up, because going down would be disagreeing.
   function viewers(seed, seconds, takes, peak) {
     const base = 40 + (hash32(seed) % 400);
@@ -108,6 +125,6 @@ const Crowd = (() => {
   const HANDLE = /^\w{1,20}$/;
   const clock = s => [Math.floor(s / 3600), Math.floor(s / 60) % 60, Math.floor(s) % 60].map((n, i) => (i ? String(n).padStart(2, '0') : n)).join(':');
 
-  return { hash32, rng, pick, linesAt, replies, profile, viewer, message, viewers, keywords, clock, HANDLE };
+  return { hash32, rng, pick, linesAt, replies, profile, liveChannels, hostLine, LIVE_FROM, viewer, message, viewers, keywords, clock, HANDLE };
 })();
 if (typeof module !== 'undefined') module.exports = Crowd;
