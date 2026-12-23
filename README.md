@@ -17,18 +17,29 @@ Open `www/index.html` in a browser. There is nothing to install and nothing to b
 - Channels that are "live": generated yes men streaming about how right you are
 - Go live with a title and a category
 - Yes Man Chat: agrees with everything, repeats your words back and replies to you by name, with badges and pile-ons
-- Channel pages: yours (bio, banner, picture, past broadcasts) and one for every yes man you click
+- Channel pages: yours (bio, banner, picture) and one for every yes man you click
 - A viewer count that only goes up. Real humans: 0
 - Optional camera preview and a mic-powered screech-o-meter. Louder is truer
 - Tips in Nods (worth $0.00), polls with no "No", bans that get thanked, clips sent nowhere
 - An end-of-stream report. Minds changed: 0
-- Past broadcasts (numbers only, never video)
+- Nothing about a stream is saved: no video, chat or history. End it and it is gone
 
 ## Offline
 
 Nothing is sent or recorded. The page's security policy blocks network requests. Camera and mic are only used if you tick the
 box, stay on your device, and stop when you end the stream. Accounts live in your browser's storage, unencrypted. A PIN only stops someone
 at the app opening the account. It does not encrypt the data.
+
+## Desktop apps
+
+Linux (AppImage, .deb) and Windows (installer, portable). The **Build desktop apps** workflow builds them, or:
+
+```sh
+cd desktop
+npm ci
+npm start        # run
+npm run dist     # build into desktop/dist
+```
 
 ## Test
 

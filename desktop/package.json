@@ -1,0 +1,62 @@
+{
+  "name": "screech",
+  "productName": "Screech",
+  "version": "0.1.0",
+  "description": "Go live. Be heard. By no one.",
+  "author": {
+    "name": "Gamehopper",
+    "email": "nobody@screech.invalid"
+  },
+  "homepage": "https://github.com/theStyleWithin/Screech",
+  "license": "SEE LICENSE IN LICENSE",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "prepare-assets": "node prepare.js",
+    "start": "npm run prepare-assets && electron .",
+    "dist": "npm run prepare-assets && electron-builder --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "io.github.thestylewithin.screech",
+    "productName": "Screech",
+    "files": [
+      "main.js",
+      "www/**/*",
+      "LICENSE",
+      "icon.png"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "artifactName": "Screech-${version}-${os}-${arch}.${ext}",
+    "icon": "icon.png",
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "AudioVideo",
+      "syncDesktopName": true
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "Screech-Setup-${version}-win-${arch}.${ext}"
+    },
+    "portable": {
+      "artifactName": "Screech-${version}-win-${arch}-portable.${ext}"
+    },
+    "publish": null
+  },
+  "desktopName": "screech.desktop"
+}

@@ -21,19 +21,18 @@ test('five wrong PINs cause a wait, even for the right one', () => {
   assert.strictEqual(A.gate(state, true, 31000).ok, true);
 });
 test('export leaves out the PIN, the id and the hidden flag, and reads back', () => {
-  const body = JSON.stringify(A.buildExport({ ...locked, hidden: true, bio: 'hi', streams: [{ title: 't', seconds: 5 }] }));
+  const body = JSON.stringify(A.buildExport({ ...locked, hidden: true, bio: 'hi', streams: [{ title: 't' }] }));
   assert.doesNotMatch(body, /pin|salt|hidden"|"id"/);
   const r = A.parseExport(body);
   assert.ok(r.ok);
-  assert.strictEqual(r.account.streams[0].seconds, 5);
+  assert.strictEqual(r.account.streams, undefined);      // streams are never kept, so never exported
 });
 test('a hostile file is refused or cleaned', () => {
   assert.strictEqual(A.parseExport('nope').ok, false);
   assert.strictEqual(A.parseExport(JSON.stringify({ app: 'screech', format: 1, account: { handle: '<b>' } })).ok, false);
-  const r = A.parseExport(JSON.stringify({ app: 'screech', format: 1, account: { handle: 'x', banner: 'url(evil)', pin: { hash: 1 }, streams: [{ viewers: 'many' }] } }));
+  const r = A.parseExport(JSON.stringify({ app: 'screech', format: 1, account: { handle: 'x', banner: 'url(evil)', pin: { hash: 1 } } }));
   assert.strictEqual(r.account.banner, A.BANNERS[0]);
   assert.strictEqual(r.account.pin, undefined);
-  assert.strictEqual(r.account.streams[0].viewers, 0);
 });
 test('a taken name gets a number', () => {
   assert.strictEqual(A.freeHandle([open], 'owl'), 'owl_2');

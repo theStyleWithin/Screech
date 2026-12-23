@@ -19,6 +19,11 @@
   const KEY = 'screech.v1';
   let data = { accounts: [], current: null };
   try { data = JSON.parse(localStorage.getItem(KEY)) || data; } catch { /* blocked or damaged: start empty */ }
+  // Streams are never kept. An earlier version saved a list of them, so throw that away too.
+  if (data.accounts.some(a => 'streams' in a)) {
+    data.accounts.forEach(a => delete a.streams);
+    try { localStorage.setItem(KEY, JSON.stringify(data)); } catch { /* blocked: nothing was stored anyway */ }
+  }
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify(data)); }
     catch { toast('Could not save. This browser is blocking storage.'); }
@@ -60,7 +65,7 @@
       if (AcctCore.taken(data.accounts, handle)) return void (err.textContent = 'You already took that name. Great taste.');
       const id = crypto.randomUUID();
       const second = data.accounts.length > 0;
-      data.accounts.push({ id, handle, streams: [] });
+      data.accounts.push({ id, handle });
       data.current = id;
       adding = false;
       save();
@@ -102,17 +107,13 @@
           h('button', { class: 'channel', onclick: () => watch(acct, c) },
             h('span', { class: 'thumb', style: `background:${c.color}` }, '🙂', h('span', { class: 'pill' }, 'LIVE')),
             h('b', {}, c.title), h('span', { class: 'muted' }, `${c.name} · ${c.category}`), h('span', { class: 'muted' }, `${c.watching} watching (all of them generated)`))))),
-      h('section', { class: 'card' }, h('h2', {}, 'Past broadcasts'),
-        pastList(acct.streams, 'You have never been live. The world has waited long enough, and also not at all.'),
-        h('p', { class: 'fine' }, 'Video is never saved. Nobody asked for a replay.')));
+      h('section', { class: 'card' }, h('h2', {}, 'Nothing is saved'),
+        h('p', {}, 'Stream for as long as you like, to no one. When you end it, the whole thing is thrown away. You streamed for no reason.')));
   }
 
   /* ---------- channel pages ---------- */
   const { BANNERS, AVATARS } = AcctCore;
   const liveSeed = acct => `${acct.id}.${new Date().toDateString()}`;    // a new line-up each day
-  const pastList = (streams, empty) => streams.length
-    ? h('ul', {}, streams.map(s => h('li', {}, h('b', {}, s.title), h('span', { class: 'muted' }, ` ${s.category} · ${Crowd.clock(s.seconds)} · ${s.viewers.toLocaleString()} "viewers" · heard by 0`))))
-    : h('p', {}, empty);
   const channelTop = (name, color, face, followers, tag, isLive) => [
     h('div', { class: 'banner', style: `background:${color}` }, h('span', { class: 'face' }, face)),
     h('h2', {}, name, ' ', h('span', { class: 'tag' }, isLive ? 'LIVE' : 'OFFLINE')),
@@ -135,7 +136,7 @@
       h('section', { class: 'card' },
         channelTop(acct.handle, acct.banner || BANNERS[0], acct.face || AVATARS[0], 0),
         h('p', {}, acct.bio || 'No bio. The mystery is wasted on an empty room.')),
-      h('section', { class: 'card' }, h('h2', {}, 'Past broadcasts'), pastList(acct.streams, 'Nothing yet. A perfect record.')),
+      h('section', { class: 'card' }, h('h2', {}, 'Past broadcasts'), h('p', {}, 'None. There are never any. Every stream is thrown away when it ends.')),
       h('section', { class: 'card' }, h('h2', {}, 'Edit channel'),
         h('form', { onsubmit: submit }, h('label', {}, 'Bio', bio), h('label', {}, 'Banner', banner), h('label', {}, 'Picture', face), h('button', { class: 'btn primary' }, 'Save'))));
   }
@@ -299,7 +300,7 @@
     const poll = () => notice(s, `📊 POLL: "Is ${s.acct.handle} right?"  Yes 71% · Very yes 29% · No (option removed)`);
     const criticism = () => { notice(s, 'You asked for honest criticism.'); addLine(s, h('p', {}, h('b', {}, Crowd.viewer(s.seed, 1).name), ': asking for criticism is so brave. flawless. 10/10')); };
     const ban = () => notice(s, `🔨 You banned ${Crowd.viewer(s.seed, Math.floor(Math.random() * 60)).name}. Their last words: "great call, I deserved it"`);
-    const clip = () => toast('Clipped. The clip has been sent nowhere.');
+    const clip = () => toast('Clipped. The clip has been thrown away.');
     setTimeout(() => { notice(s, `You are live. Actual people watching: 0.`); say(s, 'idle'); }, 0);
     s.timers.push(setInterval(() => tick(s), 1000));
     return h('main', { class: 'live' },
@@ -326,12 +327,11 @@
     if (s.media) s.media.getTracks().forEach(t => t.stop());
     if (s.audio) s.audio.close();
     const seconds = Math.floor((Date.now() - s.started) / 1000);
-    const summary = { title: s.title, category: s.category, seconds, viewers: Crowd.viewers(s.seed, seconds, s.takes, s.peak), takes: s.takes, peak: s.peak, yes: s.yes, nods: s.nods };
-    s.acct.streams = [summary, ...s.acct.streams].slice(0, 50);
-    save();
+    const summary = { takes: s.takes, peak: s.peak, yes: s.yes, nods: s.nods };      // shown once, never stored
     view = 'summary';
     app.replaceChildren(header(s.acct), h('main', { class: 'home' }, h('section', { class: 'card summary' },
-      h('h2', {}, 'Stream over. What a performance.'),
+      h('h2', {}, 'Stream over. It is gone.'),
+      h('p', {}, 'No video, no chat, no record. This report is thrown away too, as soon as you leave it.'),
       h('dl', {}, [['Time on air', Crowd.clock(seconds)], ['Takes delivered', summary.takes], ['Peak screech', summary.peak + ' / 100'], ['Agreements received', summary.yes], ['Nods earned (worth $0.00)', summary.nods], ['Minds changed', 0], ['People who heard you', 0]]
         .flatMap(([k, v]) => [h('dt', {}, k), h('dd', {}, String(v))])),
       h('button', { class: 'btn primary', onclick: () => go('home') }, 'Back to the void'))));

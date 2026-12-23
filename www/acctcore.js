@@ -5,7 +5,7 @@ const AcctCore = (() => {
   const BANNERS = ['#ffb020', '#c084fc', '#2dd4bf', '#f87171', '#60a5fa', '#4ade80'];
   const AVATARS = ['🦉', '🐐', '🦆', '🐸', '🦀', '👑'];
   const HANDLE = /^\w{1,20}$/;
-  const MAX_FILE = 1024 * 1024, MAX_STREAMS = 50;
+  const MAX_FILE = 1024 * 1024;
 
   /* ---------- hidden accounts ---------- */
   const isLocked = a => !!(a && a.pin);
@@ -33,14 +33,11 @@ const AcctCore = (() => {
 
   /* ---------- export and import ---------- */
   const text = (v, max) => (typeof v === 'string' ? v.slice(0, max) : '');
-  const count = v => (Number.isFinite(v) && v >= 0 ? Math.min(Math.floor(v), 1e12) : 0);
-  const stream = s => ({ title: text(s && s.title, 80), category: text(s && s.category, 40), seconds: count(s && s.seconds), viewers: count(s && s.viewers), takes: count(s && s.takes), peak: count(s && s.peak), yes: count(s && s.yes), nods: count(s && s.nods) });
   const profile = a => ({
     handle: a.handle, bio: text(a.bio, 200),
     banner: BANNERS.includes(a.banner) ? a.banner : BANNERS[0],
     face: AVATARS.includes(a.face) ? a.face : AVATARS[0],
     blurHidden: a.blurHidden === true,
-    streams: (Array.isArray(a.streams) ? a.streams : []).slice(0, MAX_STREAMS).map(stream),
   });
   // The PIN and the hidden flag stay on the device: neither is written to the file.
   const buildExport = (acct, when = new Date()) => ({ app: 'screech', format: 1, exportedAt: when.toISOString(), account: profile(acct) });

@@ -104,7 +104,7 @@ const Accounts = (() => {
       const body = h('div');
       const box = modal(`Eject ${acct.handle}`, body);
       body.append(
-        h('p', {}, 'First your channel and past broadcasts are saved to a file and the file is checked. Then the account can leave this device. Import the file to bring it back.'),
+        h('p', {}, 'First your channel is saved to a file and the file is checked. Then the account can leave this device. Import the file to bring it back.'),
         h('p', { class: 'fine' }, 'The file is not encrypted and does not include your PIN.'),
         h('div', { class: 'row' }, h('button', { class: 'btn primary', onclick: () => {
           const f = writeFile(acct);
@@ -118,7 +118,7 @@ const Accounts = (() => {
         } }, 'Save my data'), cancel(box)));
     });
     const destroy = acct => unlock(acct, 'Delete', () => {
-      const box = modal(`Delete ${acct.handle}?`, h('p', {}, 'This removes the account and its past broadcasts. No file is saved. Nobody will notice.'),
+      const box = modal(`Delete ${acct.handle}?`, h('p', {}, 'This removes the account. No file is saved. Nobody will notice.'),
         h('div', { class: 'row' }, h('button', { class: 'btn danger', onclick: () => { box.close(); remove(acct); } }, 'Delete'), h('button', { class: 'btn', onclick: () => box.close() }, 'Cancel')));
     });
 
@@ -140,7 +140,7 @@ const Accounts = (() => {
         save(); box.close(); ctx.open(id, 'home');
         toast(`Welcome back, ${handle}. Nobody noticed you left.`);
       };
-      const box = modal('Import account', h('p', {}, `${r.account.streams.length} past broadcasts, saved ${r.exportedAt.slice(0, 10) || 'at some point'}.`),
+      const box = modal('Import account', h('p', {}, `Saved ${r.exportedAt.slice(0, 10) || 'at some point'}.`),
         h('form', { onsubmit: submit }, h('label', {}, 'Streamer name', name), err, h('button', { class: 'btn primary' }, 'Import'), h('button', { type: 'button', class: 'btn', onclick: () => box.close() }, 'Cancel')));
     }
     function importButton() {
