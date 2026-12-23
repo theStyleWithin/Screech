@@ -5,7 +5,33 @@
 A fake, offline livestreaming app (it's a joke). Screech to your heart's content at a procedurally generated audience of yes men.
 You deserve to be heard by no one while you are streaming. Have an opinion? Stream it on Screech as if people care.
 
-## Run it
+**Screech** · Linux and Windows · [REE 2.0 licence](LICENSE) · offline, no email, no server
+
+### [Download the latest release](https://github.com/theStyleWithin/Screech/releases/latest)
+
+| System | File in the release's **Assets** list |
+|---|---|
+| Linux, any distro | `.AppImage` |
+| Debian, Ubuntu | `.deb` |
+| Windows | `Setup` `.exe` (installer) or `portable` `.exe` |
+
+The builds have not been tried on a real desktop by a person yet, and the Windows files are not code-signed, so Windows may warn you.
+
+## See it before you try it
+
+![a live stream: one owl, a climbing viewer count and a chat that agrees with everything](docs/screenshots/live.png)
+
+| start screeching, or pick a "live" channel | watching a yes man, who is talking about you |
+|---|---|
+| ![the home page with the go live form and fake live channels](docs/screenshots/home.png) | ![a generated channel with a caption and agreeing chat](docs/screenshots/watch.png) |
+| **every yes man has a channel** | **the end of a stream: it is gone** |
+| ![a yes man's profile over a running stream](docs/screenshots/yes-man.png) | ![the end of stream report: minds changed 0, people who heard you 0](docs/screenshots/stream-over.png) |
+| **your own channel** | **switch, add or eject accounts** |
+| ![your channel page with banner, bio and no past broadcasts](docs/screenshots/channel.png) | ![the account menu with switch account and eject](docs/screenshots/accounts.png) |
+
+*Screenshots are the real app with a made-up account.*
+
+## Run from source
 
 Open `www/index.html` in a browser. There is nothing to install and nothing to build.
 
