@@ -1,7 +1,7 @@
 name: Build desktop apps
 
 # Builds the Linux and Windows apps and keeps them as workflow artifacts.
-# Pushing a v* tag that matches the version in desktop/package.json also publishes them as a GitHub Release.
+# A new v* tag that matches the version in desktop/package.json also puts them on a GitHub Release.
 on:
   workflow_dispatch:
   pull_request:
@@ -54,6 +54,7 @@ jobs:
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           test "$GITHUB_REF_NAME" = "v$(node -p "require('./desktop/package.json').version")"
           {
@@ -69,4 +70,10 @@ jobs:
             (cd files && sha256sum *)
             echo '```'
           } > notes.md
-          gh release create "$GITHUB_REF_NAME" files/* --title "Screech $GITHUB_REF_NAME" --notes-file notes.md --verify-tag
+          # The release may already exist (made on the GitHub website, which also makes the tag).
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" files/* --clobber
+            gh release edit "$GITHUB_REF_NAME" --notes-file notes.md
+          else
+            gh release create "$GITHUB_REF_NAME" files/* --title "Screech $GITHUB_REF_NAME" --notes-file notes.md --verify-tag
+          fi
