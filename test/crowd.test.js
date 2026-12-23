@@ -19,3 +19,13 @@ test('viewer count never goes down', () => {
 test('clock formats hours, minutes, seconds', () => {
   assert.strictEqual(Crowd.clock(3725.9), '1:02:05');
 });
+test('replies agree, mention you and arrive in order', () => {
+  const out = Crowd.replies('s', 1, 'Owl', 'this is wrong');
+  assert.ok(out.length >= 1 && out.every((r, i) => r.line.startsWith('@Owl ') && r.delay > (i ? out[i - 1].delay : 0)));
+});
+test('chat rate is repeatable and never negative', () => {
+  for (let s = 0; s < 200; s++) { const n = Crowd.linesAt('s', s); assert.ok(n >= 0 && n === Crowd.linesAt('s', s)); }
+});
+test('a yes man keeps the same name on their channel', () => {
+  assert.strictEqual(Crowd.profile('s', 4).name, Crowd.viewer('s', 4).name);
+});

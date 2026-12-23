@@ -13,7 +13,8 @@ Open `www/index.html` in a browser. There is nothing to install and nothing to b
 
 - A local account (or several). No email, no server
 - Go live with a title and a category
-- Yes Man Chat: agrees with everything, and repeats your words back to you
+- Yes Man Chat: agrees with everything, repeats your words back and replies to you by name, with badges and pile-ons
+- Channel pages: yours (bio, banner, picture, past broadcasts) and one for every yes man you click
 - A viewer count that only goes up. Real humans: 0
 - Optional camera preview and a mic-powered screech-o-meter. Louder is truer
 - Tips in Nods (worth $0.00), polls with no "No", bans that get thanked, clips sent nowhere
